@@ -11,6 +11,8 @@ namespace HospitalVeterinario
         {
             ApplicationConfiguration.Initialize();
 
+            Application.Run(new FormOrden());
+
             Application.Run(new FormServicio());
 
             Application.Run(new FormVeterinario());
