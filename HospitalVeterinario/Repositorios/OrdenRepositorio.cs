@@ -44,13 +44,28 @@ namespace HospitalVeterinario.Repositorios
         public static bool ExisteOrden(int id) => ObtenerOrdenPorClave(id) != null;
 
         /// <summary>Registra una orden con sus servicios.</summary>
-        public static bool AgregarOrden(OrdenServicio orden) => Guardar(orden, false);
+        public static bool AgregarOrden(OrdenServicio orden)
+        {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Orden", "Agregar", $"ID: {orden.IdOrden}", () => AgregarOrdenInterno(orden));
+        }
+
+        private static bool AgregarOrdenInterno(OrdenServicio orden) => Guardar(orden, false);
 
         /// <summary>Actualiza una orden con sus servicios.</summary>
-        public static bool ActualizarOrden(OrdenServicio orden) => Guardar(orden, true);
+        public static bool ActualizarOrden(OrdenServicio orden)
+        {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Orden", "Actualizar", $"ID: {orden.IdOrden}", () => ActualizarOrdenInterno(orden));
+        }
+
+        private static bool ActualizarOrdenInterno(OrdenServicio orden) => Guardar(orden, true);
 
         /// <summary>Cancela una orden sin eliminar su historial.</summary>
         public static bool CancelarOrden(int id)
+        {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Orden", "Cancelar", $"ID: {id}", () => CancelarOrdenInterno(id));
+        }
+
+        private static bool CancelarOrdenInterno(int id)
         {
             using var cn = new Conexion().ObtenerConexion();
             cn.Open();

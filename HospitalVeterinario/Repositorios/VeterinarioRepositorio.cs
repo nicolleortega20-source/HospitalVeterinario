@@ -12,6 +12,11 @@ namespace HospitalVeterinario.Repositorios
         /// <summary>Agrega un registro nuevo.</summary>
         public static bool AgregarVeterinario(Veterinario dato)
         {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Veterinario", "Agregar", $"ID: {dato.IdVeterinario}", () => AgregarVeterinarioInterno(dato));
+        }
+
+        private static bool AgregarVeterinarioInterno(Veterinario dato)
+        {
             using (var conexion = new Conexion().ObtenerConexion())
             using (var comando = new SqlCommand("INSERT INTO VETERINARIO (Id_Veterinario, Nombre, Especialidad, Telefono, Email) VALUES (@Id, @Nombre, @Especialidad, @Telefono, @Email)", conexion))
             {
@@ -24,6 +29,11 @@ namespace HospitalVeterinario.Repositorios
         /// <summary>Modifica un registro existente.</summary>
         public static bool ActualizarVeterinario(Veterinario dato)
         {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Veterinario", "Actualizar", $"ID: {dato.IdVeterinario}", () => ActualizarVeterinarioInterno(dato));
+        }
+
+        private static bool ActualizarVeterinarioInterno(Veterinario dato)
+        {
             using (var conexion = new Conexion().ObtenerConexion())
             using (var comando = new SqlCommand("UPDATE VETERINARIO SET Nombre = @Nombre, Especialidad = @Especialidad, Telefono = @Telefono, Email = @Email WHERE Id_Veterinario = @Id", conexion))
             {
@@ -35,6 +45,11 @@ namespace HospitalVeterinario.Repositorios
 
         /// <summary>Elimina un registro por su identificador.</summary>
         public static bool EliminarVeterinario(int id)
+        {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Veterinario", "Eliminar", $"ID: {id}", () => EliminarVeterinarioInterno(id));
+        }
+
+        private static bool EliminarVeterinarioInterno(int id)
         {
             using (var conexion = new Conexion().ObtenerConexion())
             using (var comando = new SqlCommand("DELETE FROM VETERINARIO WHERE Id_Veterinario = @Id", conexion))

@@ -1,4 +1,5 @@
 <Solution>
+  <Folder Name="/ArchivosPrueba/" />
   <Project Path="HospitalVeterinario.Tests/HospitalVeterinario.Tests.csproj" Id="d3bc741b-88d9-4433-91cb-4c3b0594fae7" />
   <Project Path="HospitalVeterinario/HospitalVeterinario.csproj" />
 </Solution>

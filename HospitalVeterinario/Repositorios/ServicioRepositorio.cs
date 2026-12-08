@@ -12,6 +12,11 @@ namespace HospitalVeterinario.Repositorios
         /// <summary>Agrega un registro nuevo.</summary>
         public static bool AgregarServicio(Servicio dato)
         {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Servicio", "Agregar", $"ID: {dato.IdServicio}", () => AgregarServicioInterno(dato));
+        }
+
+        private static bool AgregarServicioInterno(Servicio dato)
+        {
             using (var conexion = new Conexion().ObtenerConexion())
             using (var comando = new SqlCommand("INSERT INTO SERVICIO (Id_Servicio, Nombre, Descripcion, Precio) VALUES (@Id, @Nombre, @Descripcion, @Precio)", conexion))
             {
@@ -24,6 +29,11 @@ namespace HospitalVeterinario.Repositorios
         /// <summary>Modifica un registro existente.</summary>
         public static bool ActualizarServicio(Servicio dato)
         {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Servicio", "Actualizar", $"ID: {dato.IdServicio}", () => ActualizarServicioInterno(dato));
+        }
+
+        private static bool ActualizarServicioInterno(Servicio dato)
+        {
             using (var conexion = new Conexion().ObtenerConexion())
             using (var comando = new SqlCommand("UPDATE SERVICIO SET Nombre = @Nombre, Descripcion = @Descripcion, Precio = @Precio WHERE Id_Servicio = @Id", conexion))
             {
@@ -35,6 +45,11 @@ namespace HospitalVeterinario.Repositorios
 
         /// <summary>Elimina un registro por su identificador.</summary>
         public static bool EliminarServicio(int id)
+        {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Servicio", "Eliminar", $"ID: {id}", () => EliminarServicioInterno(id));
+        }
+
+        private static bool EliminarServicioInterno(int id)
         {
             using (var conexion = new Conexion().ObtenerConexion())
             using (var comando = new SqlCommand("DELETE FROM SERVICIO WHERE Id_Servicio = @Id", conexion))

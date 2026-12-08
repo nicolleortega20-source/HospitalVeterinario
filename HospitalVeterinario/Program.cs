@@ -10,16 +10,7 @@ namespace HospitalVeterinario
         static void Main()
         {
             ApplicationConfiguration.Initialize();
-
-            Application.Run(new FormOrden());
-
-            Application.Run(new FormServicio());
-
-            Application.Run(new FormVeterinario());
-
-            Application.Run(new FormMascota());
-
-            Application.Run(new FormCliente());
+            Application.Run(new FormPrincipal());
         }
     }
 }

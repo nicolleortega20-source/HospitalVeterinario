@@ -16,6 +16,11 @@ namespace HospitalVeterinario.Repositorios
         /// </summary>
         public static bool AgregarMascota(Mascota mascota)
         {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Mascota", "Agregar", $"ID: {mascota.IdMascota}", () => AgregarMascotaInterno(mascota));
+        }
+
+        private static bool AgregarMascotaInterno(Mascota mascota)
+        {
             string sql = @"INSERT INTO MASCOTA
                 (Id_Mascota, Nombre, Especie, Raza,
                  Fecha_Nacimiento, Sexo, Id_Cliente)
@@ -30,6 +35,11 @@ namespace HospitalVeterinario.Repositorios
         /// Modifica los datos de una mascota.
         /// </summary>
         public static bool ActualizarMascota(Mascota mascota)
+        {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Mascota", "Actualizar", $"ID: {mascota.IdMascota}", () => ActualizarMascotaInterno(mascota));
+        }
+
+        private static bool ActualizarMascotaInterno(Mascota mascota)
         {
             string sql = @"UPDATE MASCOTA SET
                 Nombre = @Nombre,
@@ -94,6 +104,11 @@ namespace HospitalVeterinario.Repositorios
         /// Elimina una mascota mediante su ID.
         /// </summary>
         public static bool EliminarMascota(int id)
+        {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Mascota", "Eliminar", $"ID: {id}", () => EliminarMascotaInterno(id));
+        }
+
+        private static bool EliminarMascotaInterno(int id)
         {
             try
             {

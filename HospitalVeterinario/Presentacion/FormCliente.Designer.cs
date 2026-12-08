@@ -49,10 +49,9 @@ namespace HospitalVeterinario.Presentacion
 
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormCliente));
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             pEncabezado = new Panel();
             lblTitulo = new Label();
             lblSubtitulo = new Label();
@@ -83,7 +82,7 @@ namespace HospitalVeterinario.Presentacion
             // 
             // pEncabezado
             // 
-            pEncabezado.BackColor = Color.FromArgb(200, 231, 219);
+            pEncabezado.BackColor = Color.FromArgb(255, 225, 230);
             pEncabezado.Controls.Add(lblTitulo);
             pEncabezado.Controls.Add(lblSubtitulo);
             pEncabezado.Dock = DockStyle.Top;
@@ -95,9 +94,9 @@ namespace HospitalVeterinario.Presentacion
             // lblTitulo
             // 
             lblTitulo.AutoSize = true;
-            lblTitulo.BackColor = Color.FromArgb(255, 192, 128);
+            lblTitulo.BackColor = Color.FromArgb(255, 192, 192);
             lblTitulo.Font = new Font("Segoe UI Black", 23.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitulo.ForeColor = Color.FromArgb(48, 92, 80);
+            lblTitulo.ForeColor = Color.Black;
             lblTitulo.Location = new Point(222, 9);
             lblTitulo.Name = "lblTitulo";
             lblTitulo.Size = new Size(505, 42);
@@ -107,7 +106,7 @@ namespace HospitalVeterinario.Presentacion
             // lblSubtitulo
             // 
             lblSubtitulo.AutoSize = true;
-            lblSubtitulo.BackColor = Color.FromArgb(255, 192, 128);
+            lblSubtitulo.BackColor = Color.FromArgb(255, 192, 192);
             lblSubtitulo.Font = new Font("Segoe UI", 13F);
             lblSubtitulo.Location = new Point(389, 85);
             lblSubtitulo.Name = "lblSubtitulo";
@@ -283,28 +282,28 @@ namespace HospitalVeterinario.Presentacion
             // 
             dgvClientes.AllowUserToAddRows = false;
             dgvClientes.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(240, 248, 244);
-            dgvClientes.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.BackColor = Color.FromArgb(240, 248, 244);
+            dgvClientes.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             dgvClientes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvClientes.BackgroundColor = Color.White;
             dgvClientes.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(200, 231, 219);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.FromArgb(48, 92, 80);
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvClientes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(200, 231, 219);
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle5.ForeColor = Color.FromArgb(48, 92, 80);
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            dgvClientes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dgvClientes.ColumnHeadersHeight = 35;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = SystemColors.Window;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(200, 231, 219);
-            dataGridViewCellStyle3.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgvClientes.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = SystemColors.Window;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle6.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(200, 231, 219);
+            dataGridViewCellStyle6.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dgvClientes.DefaultCellStyle = dataGridViewCellStyle6;
             dgvClientes.EnableHeadersVisualStyles = false;
             dgvClientes.Location = new Point(25, 390);
             dgvClientes.MultiSelect = false;
@@ -354,8 +353,7 @@ namespace HospitalVeterinario.Presentacion
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(255, 192, 192);
-            BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
+            BackColor = Color.FromArgb(255, 225, 230);
             ClientSize = new Size(900, 625);
             Controls.Add(pEncabezado);
             Controls.Add(lblId);

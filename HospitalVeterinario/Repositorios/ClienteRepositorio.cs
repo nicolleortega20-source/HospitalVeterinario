@@ -18,6 +18,11 @@ namespace HospitalVeterinario.Repositorios
         /// <returns>True si se agregó correctamente.</returns>
         public static bool AgregarCliente(Cliente cliente)
         {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Cliente", "Agregar", $"ID: {cliente.IdCliente}", () => AgregarClienteInterno(cliente));
+        }
+
+        private static bool AgregarClienteInterno(Cliente cliente)
+        {
             bool resultado = false;
 
             try
@@ -62,6 +67,11 @@ namespace HospitalVeterinario.Repositorios
         /// <returns>True si se eliminó correctamente.</returns>
         public static bool EliminarCliente(int idCliente)
         {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Cliente", "Eliminar", $"ID: {idCliente}", () => EliminarClienteInterno(idCliente));
+        }
+
+        private static bool EliminarClienteInterno(int idCliente)
+        {
             bool resultado = false;
 
             try
@@ -98,6 +108,11 @@ namespace HospitalVeterinario.Repositorios
         /// <param name="cliente">Datos actualizados del cliente.</param>
         /// <returns>True si se modificó correctamente.</returns>
         public static bool ActualizarCliente(Cliente cliente)
+        {
+            return HospitalVeterinario.Servicios.AuditoriaServicio.Ejecutar("Cliente", "Actualizar", $"ID: {cliente.IdCliente}", () => ActualizarClienteInterno(cliente));
+        }
+
+        private static bool ActualizarClienteInterno(Cliente cliente)
         {
             bool resultado = false;
 
